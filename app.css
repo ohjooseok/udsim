@@ -107,6 +107,12 @@ button:disabled { cursor: default; opacity: .4; }
 .opt.col { flex-direction: column; align-items: stretch; gap: 4px; font-size: 11.5px; }
 .opt.col .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
 .opt.col .seg button { justify-content: center; }
+/* four choices or more (a district at random's starts): two to a row on a phone, where four in a row ran into each
+   other (his word of 2026-12-12, 01:45) */
+@media (max-width: 600px) {
+  .opt.col .seg.seg4 { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
+  .opt.col .seg.seg4 button { height: 32px; }
+}
 .uses { display: flex; flex-direction: column; gap: 1px; }
 .use { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: var(--r); text-align: left; width: 100%; border: 1px solid transparent; }
 .use:hover { background: var(--hover); }
@@ -227,6 +233,16 @@ input[type=range]:focus-visible { outline: 2px solid var(--accent); outline-offs
 .seg button:hover:not(:disabled):not(.on) { color: var(--ink); }
 .seg button.on { background: #fff; color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 0 0 .5px rgba(0, 0, 0, .06); }
 .seg-s button { height: 26px; padding: 0 9px; font-size: 12px; }
+/* in the dark windows a choice row is dark too, its words light, and the one chosen bright (his word of 2026-12-12,
+   01:55: the white was too bright; bright when pressed) */
+dialog .seg { background: rgba(255, 255, 255, .09); }
+dialog .seg button { color: rgba(245, 245, 247, .74); }
+dialog .seg button:hover:not(:disabled):not(.on) { color: #F5F5F7; background: rgba(255, 255, 255, .06); }
+dialog .seg button.on { background: #F5F5F7; color: #1D1D1F; box-shadow: none; }
+/* About's overview: what each part of the app does, a short line each */
+dialog .ab-l { display: grid; grid-template-columns: auto 1fr; gap: 5px 14px; margin: 2px 0 4px; font-size: 12.5px; line-height: 1.45; }
+dialog .ab-l dt { color: #A1A1A6; font-weight: 600; }
+dialog .ab-l dd { margin: 0; color: #E8E8ED; }
 .help-b { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; color: var(--faint); vertical-align: middle; }
 .help-b:hover { color: var(--ink); background: #EBEBEF; }
 .help-b.inline { display: inline-flex; width: auto; gap: 6px; padding: 2px 6px 2px 2px; border-radius: 999px; font-size: 12px; color: var(--muted); align-self: flex-start; }
