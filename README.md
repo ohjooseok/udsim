@@ -3,11 +3,10 @@
 A teaching tool for building coverage, floor area ratio and density on a grid: land uses, roads, parcels and buildings,
 the sun, wind, heat, noise and surfaces of a district, two plans compared, and assignments given as a link.
 
-https://ohjooseok.github.io/udsim/
+https://urban.korea.ac.kr/udsim/ (served from this repository's GitHub Pages)
 
-This repository holds the app as it is published, version 2.0.0-alpha.64. Its source is kept apart.
+This repository holds the app as it is published, version 2.0.0-alpha.65. Its source is kept apart.
 
 © 2025–2026 Jooseok Oh, Urban Planning & Informatics Lab, Korea University. https://urban.korea.ac.kr
 
-The app includes three.js (MIT License) and the Firebase JavaScript SDK (Apache License 2.0); their notices stand at the
-end of app.js and cloud.js.
+The app includes three.js (MIT License); its notice stands at the end of app.js.
