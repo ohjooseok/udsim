@@ -152,6 +152,8 @@ input[type=range]:focus-visible { outline: 2px solid var(--accent); outline-offs
 .tool.pick.mat .ic-c .mat-s { width: 36px; height: 36px; display: block; }
 .tool.pick.mat.on .ic-c { background: none; box-shadow: 0 0 0 2px var(--side), 0 0 0 4px var(--ink); }
 .tool.danger { color: var(--warn); }
+.tool.hot, .toolrow.menu > .tool.hot { color: var(--warn); font-weight: 600; }
+.tool.hot .ic-c, .toolrow.menu > .tool.hot:not(.on) .ic-c { background: var(--warn-solid); color: #fff; }
 .tool.danger .ic-c { background: var(--warn-soft); color: var(--warn); }
 .tool:disabled:hover { background: none; }
 /* the uses: their pictograms alone, in one row, white on the use's colour; the chosen one ringed in ink */
@@ -292,21 +294,46 @@ dialog .ab-l dd { margin: 0; color: #E8E8ED; }
 .facp { width: 300px; max-height: calc(100% - var(--vtop) - 76px); overflow-y: auto; }
 /* the edit window over the view, on a computer (alpha.66): its title stays in sight while its controls scroll; folded,
    the title alone. Inside it the editor's box is the window itself */
-.edw { width: 300px; max-height: calc(100% - var(--vtop) - 76px); overflow-y: auto; gap: 0; padding: 0 12px 12px; scrollbar-width: thin; }
-.edw-h { position: sticky; top: 0; z-index: 1; margin: 0 -12px; padding: 8px 6px 8px 12px; background: rgba(255, 255, 255, .97); border-radius: 12px 12px 0 0; }
-.edw-h b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.edw-h b small { color: var(--muted); font-weight: 500; }
-.edw-h .icon-b, .sunp-h.edw-h .icon-b { margin-left: 0; flex: none; }
+.edw { width: 264px; max-height: calc(100% - var(--vtop) - 76px); overflow-y: auto; gap: 0; padding: 0 12px 12px; scrollbar-width: thin; border-color: #1D1D1F; }
+/* its title filled in ink, as a window's title bar (alpha.67, his word of 2026-12-13, 02:46) */
+.edw-h { position: sticky; top: 0; z-index: 2; margin: 0 -12px 10px; padding: 7px 6px 7px 12px; background: #1D1D1F; color: #F5F5F7; border-radius: 11px 11px 0 0; }
+.edw.fold .edw-h { margin-bottom: 0; border-radius: 11px; }
+.edw-h b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #F5F5F7; }
+.edw-h b small { color: rgba(245, 245, 247, .62); font-weight: 500; }
+.edw-h .icon-b, .sunp-h.edw-h .icon-b { margin-left: 0; flex: none; color: #F5F5F7; width: 26px; height: 26px; }
+.edw-h .icon-b:hover { background: rgba(255, 255, 255, .16); }
 .edw-fold .ic { transform: rotate(180deg); transition: transform .15s ease; }
 .edw.fold .edw-fold .ic { transform: none; }
 .edw-back { margin-left: -6px !important; }
 .edw-back .ic { transform: rotate(90deg); }
-.edw.fold { padding-bottom: 0; overflow: hidden; }
+.edw.fold { padding-bottom: 0; overflow: hidden; border-radius: 12px; }
 .edw.fold .edw-b { display: none; }
-.edw-b { display: flex; flex-direction: column; gap: 8px; padding-top: 2px; }
+.edw-b { display: flex; flex-direction: column; gap: 8px; }
+/* numbers typed or stepped in the window (alpha.67): name, − field +, what it makes */
+.nrows { display: flex; flex-direction: column; gap: 5px; }
+.nrow { display: grid; grid-template-columns: 72px auto 1fr; align-items: center; gap: 6px; font-size: 12.5px; }
+.nrow-l { color: var(--ink-2); white-space: nowrap; }
+.nrow-c { display: flex; align-items: center; gap: 3px; }
+.nrow .num { width: 50px; height: 26px; padding: 0 4px; border: 1px solid var(--line-2); border-radius: 7px; background: #fff; text-align: center; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; -moz-appearance: textfield; }
+.nrow .num::-webkit-inner-spin-button, .nrow .num::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.nrow .num:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 2px rgba(29, 29, 31, .12); }
+.nrow .num::placeholder { color: var(--muted); font-weight: 500; font-size: 11.5px; }
+.nrow-u { color: var(--muted); font-size: 12px; white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
+/* the uses in the window: grey until the pointer is on one, the one in use in its colour (his words of 02:46 and 02:47) */
+.edw .urow .ub:not(.on) { background: #E9E9EE; color: #8E8E93; box-shadow: none; }
+.edw .urow .ub:not(.on):hover { background: var(--c); color: #fff; }
+/* a use's name in a bubble over its round, at once (his word of 02:47) */
+.ub[data-tip] { position: relative; }
+.ub[data-tip]:hover::after { content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 7px); transform: translateX(-50%); padding: 4px 8px; border-radius: 6px; background: #1D1D1F; color: #F5F5F7; font-size: 11.5px; font-weight: 500; line-height: 1.3; white-space: nowrap; pointer-events: none; z-index: 5; box-shadow: 0 4px 12px rgba(0, 0, 0, .14); }
+.ub[data-tip]:hover::before { content: ''; position: absolute; left: 50%; bottom: calc(100% + 2px); transform: translateX(-50%); border: 5px solid transparent; border-top-color: #1D1D1F; border-bottom: 0; pointer-events: none; z-index: 5; }
+/* the window's compass of the lot lines a little narrower */
+.edw .sbx { grid-template-columns: 22px 44px 22px 44px 22px 44px 22px; }
+.edw .sbk-c b { width: 44px; font-size: 12px; }
+.edw .sbx .mini { width: 22px; height: 22px; font-size: 13px; }
 .edw .bed { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; }
 .edw .bed + .bed { margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--line); }
 .edw .toolrow.menu.actbox { margin: 0; }
+.edw .toolrow.menu > .tool { font-size: 10.5px; letter-spacing: -0.01em; white-space: nowrap; }
 .edw .fac-b { margin-top: 2px; }
 /* the lot lines folded to one line in the window */
 .dist-d summary { display: flex; align-items: center; gap: 8px; cursor: pointer; list-style: none; font-size: 12px; font-weight: 600; color: var(--ink); padding: 2px 0; }
