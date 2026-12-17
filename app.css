@@ -401,11 +401,15 @@ dialog .ab-l dd { margin: 0; color: #E8E8ED; }
 .wdial { width: 112px; height: 112px; border-radius: 50%; cursor: pointer; touch-action: none; outline: none; }
 .wdial:focus-visible { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--lab); }
 .wdial svg { display: block; width: 100%; height: 100%; }
-.wdial .w { fill: #EDEDF1; transition: fill .12s; }
-.wdial .w:hover { fill: #DCDCE2; }
-.wdial .w.on { fill: var(--lab); }
+.wdial .w { fill: #F1F1F4; transition: fill .12s; }
+.wdial .w:hover { fill: #E3E3E9; }
+.wdial .w.on { fill: #DCE9FB; }
+/* alpha.71: Seoul's wind rose on the dial, grey bars and the one of the direction chosen blue, the ring 10 % */
+.wdial .wp { fill: #A6AAB5; pointer-events: none; }
+.wdial .wp.on { fill: var(--lab); }
+.wdial .wr { fill: none; stroke: #C2C5CE; stroke-width: .6; stroke-dasharray: 1.6 1.6; pointer-events: none; }
 .wdial text { font-size: 9px; font-weight: 600; fill: var(--muted); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
-.wdial text.on { fill: #fff; }
+.wdial text.on { fill: var(--lab); }
 .wdial .arr { stroke: var(--ink); stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .wind-s { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .wind-s .chip { justify-content: space-between; }
