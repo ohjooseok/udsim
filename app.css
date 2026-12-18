@@ -36,7 +36,7 @@ button:disabled { cursor: default; opacity: .4; }
 /* the name alone at the top left, a little larger (alpha.66, his word of 2026-12-13, 01:51: no mark) */
 .brand { display: flex; align-items: center; gap: 10px; padding: 4px 6px 13px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
 .brand-t { display: flex; flex-direction: column; gap: 1px; line-height: 1.2; }
-.brand-t b { font-size: 19px; font-weight: 700; letter-spacing: -0.025em; }
+.brand-t b { font-size: 28px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; } /* alpha.73: 19 px before, with 2.0 */
 .brand-t small { color: var(--muted); font-size: 12px; white-space: nowrap; }
 /* the hub: the project's commands as the first UDSim+ had them, an icon with its name */
 .hub { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px 0; padding: 2px 0 10px; border-bottom: 1px solid var(--line); margin-bottom: 2px; }
