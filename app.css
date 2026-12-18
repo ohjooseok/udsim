@@ -304,8 +304,6 @@ dialog .ab-l dd { margin: 0; color: #E8E8ED; }
 .edw-h .icon-b:hover { background: rgba(255, 255, 255, .16); }
 .edw-fold .ic { transform: rotate(180deg); transition: transform .15s ease; }
 .edw.fold .edw-fold .ic { transform: none; }
-.edw-back { margin-left: -6px !important; }
-.edw-back .ic { transform: rotate(90deg); }
 .edw.fold { padding-bottom: 0; overflow: hidden; border-radius: 12px; }
 .edw.fold .edw-b { display: none; }
 .edw-b { display: flex; flex-direction: column; gap: 8px; }
@@ -343,7 +341,34 @@ dialog .ab-l dd { margin: 0; color: #E8E8ED; }
 .edw .bed + .bed { margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--line); }
 .edw .toolrow.menu.actbox { margin: 0; }
 .edw .toolrow.menu > .tool { font-size: 10.5px; letter-spacing: -0.01em; white-space: nowrap; }
-.edw .fac-b { margin-top: 2px; }
+.edw .fac-b { margin-top: 0; }
+/* the building window's parts (alpha.78, his word of 2026-12-19, 03:51): a hairline over each, its name at the left
+   and what it holds at the right */
+.eds { display: flex; flex-direction: column; gap: 6px; padding-top: 8px; border-top: 1px solid var(--line); }
+.eds-h { display: flex; align-items: center; gap: 4px; min-height: 22px; font-size: 12px; color: var(--ink); }
+.eds-h > b { font-weight: 600; white-space: nowrap; }
+.eds-h > small { color: var(--muted); font-size: inherit; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.eds-h .help-b { flex: none; }
+.eds-r { margin-left: auto; display: flex; align-items: center; gap: 2px; flex: none; }
+.eds-r > small { color: var(--muted); font-size: 11.5px; white-space: nowrap; margin-right: 2px; }
+.eds-a { display: inline-flex; align-items: center; gap: 3px; padding: 2px 6px; border-radius: 6px; font-size: 11.5px; font-weight: 600; color: var(--accent); }
+.eds-a:hover { background: var(--hover); }
+.eds-mix { gap: 5px; font-size: 12px; color: var(--ink); white-space: nowrap; cursor: pointer; }
+.eds-mix input { width: 14px; height: 14px; margin: 0; }
+.eds-sub { display: flex; flex-direction: column; gap: 6px; margin-top: 2px; padding: 8px; border-radius: 10px; background: #fff; }
+.edw .eds-sub { background: var(--side); }
+.eds .dist-d[open] summary { margin-bottom: 6px; }
+.eds .runs summary { padding: 0; }
+.eds-lot .nrule { margin: 0; }
+/* a tool of the window in a line of its own: its pictogram in a blue round, its name, what to do with it */
+.line-b { display: flex; align-items: center; gap: 10px; width: 100%; padding: 5px 10px 5px 6px; border: 1px solid var(--line-2); border-radius: 10px; background: #fff; text-align: left; }
+.line-b:hover:not(:disabled) { background: var(--hover); }
+.line-b .ic-c { width: 28px; height: 28px; flex: none; background: #D7EBFC; color: #0A5BAA; }
+.line-b .ic-c .ic { width: 16px; height: 16px; }
+.line-t { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.line-t b { font-size: 12.5px; font-weight: 600; color: var(--ink); }
+.line-t small { color: var(--muted); font-size: 11px; }
+.line-b:disabled { opacity: .45; cursor: default; }
 /* the lot lines folded to one line in the window */
 .dist-d summary { display: flex; align-items: center; gap: 8px; cursor: pointer; list-style: none; font-size: 12px; font-weight: 600; color: var(--ink); padding: 2px 0; }
 .dist-d summary::-webkit-details-marker { display: none; }
@@ -354,6 +379,9 @@ dialog .ab-l dd { margin: 0; color: #E8E8ED; }
 .dist-d .note { margin-top: 6px; }
 .facp .sunp-h b small { color: var(--muted); font-weight: 500; }
 .facp .ttl { margin-top: 2px; }
+/* beside the building's window on a computer (alpha.78): its next window, in its dress */
+.facp.win { width: 264px; gap: 0; padding: 0 12px 12px; border-color: #1D1D1F; background: #fff; scrollbar-width: thin; }
+.facp.win .edw-h b small { color: rgba(245, 245, 247, .62); }
 .toolrow.picks.tiles { gap: 8px 0; }
 .tool.pick.tile { display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .tile-s { display: block; width: 46px; height: 46px; border-radius: 10px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12); flex: none; }
@@ -623,28 +651,6 @@ dialog .ab-l dd { margin: 0; color: #E8E8ED; }
 .empty-t { color: var(--muted); font-size: 12px; margin: 4px 0; }
 
 /* ---------- popover, dialogs, toast ---------- */
-/* a building's ring (alpha.77, his word of 2026-12-19, 00:42): its actions round the pointer on a right-click, on a
-   pale round ground open in the middle over the building clicked, each in its circle with its name under it, as the
-   building window's actions: Fit to caps red while it would change the floors, Delete in its soft red */
-.ring { position: fixed; z-index: 45; width: 0; height: 0; }
-.ring[hidden] { display: none; }
-.ring::before { content: ''; position: absolute; left: -110px; top: -110px; width: 220px; height: 220px; border-radius: 50%; pointer-events: none;
-  background: radial-gradient(circle, transparent 0 33px, rgba(255, 255, 255, .55) 34px 35px, rgba(255, 255, 255, .93) 36px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, .16), 0 0 0 1px rgba(0, 0, 0, .05); }
-.ring-b { position: absolute; transform: translate(-50%, -50%); width: 78px; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px 2px; border-radius: 10px; font-size: 11px; line-height: 1.2; letter-spacing: -0.01em; color: var(--ink-2); text-align: center; }
-.ring-b .ic-c { width: 36px; height: 36px; background: var(--side); }
-.ring-b .ic-c .ic { width: 18px; height: 18px; }
-.ring-b:hover .ic-c, .ring-b:focus-visible .ic-c { background: var(--ink); color: #fff; }
-.ring-b.hot { color: var(--warn); font-weight: 600; }
-.ring-b.hot .ic-c { background: var(--warn-solid); color: #fff; }
-.ring-b.danger .ic-c { background: var(--warn-soft); color: var(--warn); }
-.ring-b.danger:hover .ic-c { background: var(--warn-solid); color: #fff; }
-.ring-b:disabled { opacity: .4; cursor: default; }
-.ring-b:disabled:hover .ic-c { background: var(--side); color: var(--ink-2); }
-@media (prefers-reduced-motion: no-preference) {
-  .ring:not([hidden]) { animation: ring-in .12s ease-out; }
-  @keyframes ring-in { from { opacity: 0; transform: scale(.9); } }
-}
 .pop { position: fixed; z-index: 40; max-height: calc(100vh - 24px); overflow-y: auto; overscroll-behavior: contain; background: #fff; border: 1px solid var(--line-2); border-radius: 12px; padding: 12px 14px 4px; box-shadow: 0 12px 32px rgba(0, 0, 0, .12), 0 2px 6px rgba(0, 0, 0, .06); font-size: 13px; line-height: 1.6; letter-spacing: -0.015em; }
 .pop-t { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; margin-bottom: 4px; }
 .pop p { margin: 0 0 8px; color: var(--ink-2); }
