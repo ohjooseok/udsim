@@ -5,7 +5,7 @@ the sun, wind, heat, noise and surfaces of a district, two plans compared, and a
 
 https://urban.korea.ac.kr/udsim/ (served from this repository's GitHub Pages)
 
-This repository holds the app as it is published, version 2.0.0-alpha.75. Its source is kept apart.
+This repository holds the app as it is published, version 2.0.0-alpha.76. Its source is kept apart.
 
 © 2025–2026 Jooseok Oh, Urban Planning & Informatics Lab, Korea University. https://urban.korea.ac.kr
 
