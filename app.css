@@ -623,6 +623,28 @@ dialog .ab-l dd { margin: 0; color: #E8E8ED; }
 .empty-t { color: var(--muted); font-size: 12px; margin: 4px 0; }
 
 /* ---------- popover, dialogs, toast ---------- */
+/* a building's ring (alpha.77, his word of 2026-12-19, 00:42): its actions round the pointer on a right-click, on a
+   pale round ground open in the middle over the building clicked, each in its circle with its name under it, as the
+   building window's actions: Fit to caps red while it would change the floors, Delete in its soft red */
+.ring { position: fixed; z-index: 45; width: 0; height: 0; }
+.ring[hidden] { display: none; }
+.ring::before { content: ''; position: absolute; left: -110px; top: -110px; width: 220px; height: 220px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, transparent 0 33px, rgba(255, 255, 255, .55) 34px 35px, rgba(255, 255, 255, .93) 36px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .16), 0 0 0 1px rgba(0, 0, 0, .05); }
+.ring-b { position: absolute; transform: translate(-50%, -50%); width: 78px; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px 2px; border-radius: 10px; font-size: 11px; line-height: 1.2; letter-spacing: -0.01em; color: var(--ink-2); text-align: center; }
+.ring-b .ic-c { width: 36px; height: 36px; background: var(--side); }
+.ring-b .ic-c .ic { width: 18px; height: 18px; }
+.ring-b:hover .ic-c, .ring-b:focus-visible .ic-c { background: var(--ink); color: #fff; }
+.ring-b.hot { color: var(--warn); font-weight: 600; }
+.ring-b.hot .ic-c { background: var(--warn-solid); color: #fff; }
+.ring-b.danger .ic-c { background: var(--warn-soft); color: var(--warn); }
+.ring-b.danger:hover .ic-c { background: var(--warn-solid); color: #fff; }
+.ring-b:disabled { opacity: .4; cursor: default; }
+.ring-b:disabled:hover .ic-c { background: var(--side); color: var(--ink-2); }
+@media (prefers-reduced-motion: no-preference) {
+  .ring:not([hidden]) { animation: ring-in .12s ease-out; }
+  @keyframes ring-in { from { opacity: 0; transform: scale(.9); } }
+}
 .pop { position: fixed; z-index: 40; max-height: calc(100vh - 24px); overflow-y: auto; overscroll-behavior: contain; background: #fff; border: 1px solid var(--line-2); border-radius: 12px; padding: 12px 14px 4px; box-shadow: 0 12px 32px rgba(0, 0, 0, .12), 0 2px 6px rgba(0, 0, 0, .06); font-size: 13px; line-height: 1.6; letter-spacing: -0.015em; }
 .pop-t { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; margin-bottom: 4px; }
 .pop p { margin: 0 0 8px; color: var(--ink-2); }
